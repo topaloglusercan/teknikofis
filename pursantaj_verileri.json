@@ -1,0 +1,854 @@
+{
+  "format_versiyon": "3.0",
+  "tip": "pursantaj_veritabani",
+  "son_proje_id": 2,
+  "son_kayit_id": 3,
+  "projeler": [
+    {
+      "id": 1,
+      "ad": "Ana Proje",
+      "bedel": 1000000.0,
+      "guncelleme_zamani": "2026-11-23 15:10:08",
+      "veri": [
+        {
+          "WBS": "DUV",
+          "Ad": "DUVAR KAPLAMA İŞLERİ",
+          "Yerel_%": 100.0,
+          "Kilit": true,
+          "İlerleme_%": 29.89,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "-",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1",
+          "Ad": "İZOLASYON İŞLERİ (ISI,SES VE SU)",
+          "Yerel_%": 13.5,
+          "Kilit": true,
+          "İlerleme_%": 31.11,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.1",
+          "Ad": "1",
+          "Yerel_%": 35.0,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.2",
+          "Ad": "2",
+          "Yerel_%": 50.0,
+          "Kilit": true,
+          "İlerleme_%": 35.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3",
+          "Ad": "3",
+          "Yerel_%": 15.0,
+          "Kilit": false,
+          "İlerleme_%": 32.37,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.1",
+          "Ad": "Yeni Kırılım",
+          "Yerel_%": 37.0,
+          "Kilit": true,
+          "İlerleme_%": 47.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.2",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 52.0,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.3",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 11.0,
+          "Kilit": false,
+          "İlerleme_%": 18.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.2",
+          "Ad": "BRÜT YÜZEY TAMİR, KARA SIVA VE ALÇI SIVA İŞLERİ",
+          "Yerel_%": 48.9,
+          "Kilit": true,
+          "İlerleme_%": 15.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.3",
+          "Ad": "SERAMİK KAPLAMA İŞLERİ",
+          "Yerel_%": 14.5,
+          "Kilit": true,
+          "İlerleme_%": 100.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.4",
+          "Ad": "AHŞAP KAPLAMA İŞLERİ",
+          "Yerel_%": 9.4,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.5",
+          "Ad": "BOYA İŞLERİ",
+          "Yerel_%": 13.7,
+          "Kilit": false,
+          "İlerleme_%": 11.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "ad": "Deneme Projesi",
+      "bedel": 1000000.0,
+      "guncelleme_zamani": "2026-11-23 15:10:11",
+      "veri": [
+        {
+          "WBS": "DUV",
+          "Ad": "DUVAR KAPLAMA İŞLERİ",
+          "Yerel_%": 100.0,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "-",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1",
+          "Ad": "İZOLASYON İŞLERİ (ISI,SES VE SU)",
+          "Yerel_%": 13.5,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.2",
+          "Ad": "BRÜT YÜZEY TAMİR, KARA SIVA VE ALÇI SIVA İŞLERİ",
+          "Yerel_%": 48.9,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.3",
+          "Ad": "SERAMİK KAPLAMA İŞLERİ",
+          "Yerel_%": 14.5,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.4",
+          "Ad": "AHŞAP KAPLAMA İŞLERİ",
+          "Yerel_%": 9.4,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.5",
+          "Ad": "BOYA İŞLERİ",
+          "Yerel_%": 13.7,
+          "Kilit": false,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        }
+      ]
+    }
+  ],
+  "ilerleme_kayitlari": [
+    {
+      "id": 1,
+      "proje_id": 1,
+      "guncelleme_tarihi": "2026-11-30",
+      "aciklama": "1. hakediş",
+      "kayit_zamani": "2026-11-23 14:55:16",
+      "bedel": 1000000.0,
+      "toplam_butce": 1000000.0,
+      "toplam_hakedis": 19343.47,
+      "genel_ilerleme": 1.93,
+      "veri": [
+        {
+          "WBS": "DUV",
+          "Ad": "DUVAR KAPLAMA İŞLERİ",
+          "Yerel_%": 100.0,
+          "Kilit": true,
+          "İlerleme_%": 1.93,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "-",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1",
+          "Ad": "İZOLASYON İŞLERİ (ISI,SES VE SU)",
+          "Yerel_%": 13.5,
+          "Kilit": true,
+          "İlerleme_%": 14.33,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.1",
+          "Ad": "1",
+          "Yerel_%": 35.0,
+          "Kilit": true,
+          "İlerleme_%": 5.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.2",
+          "Ad": "2",
+          "Yerel_%": 50.0,
+          "Kilit": true,
+          "İlerleme_%": 17.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3",
+          "Ad": "3",
+          "Yerel_%": 15.0,
+          "Kilit": false,
+          "İlerleme_%": 27.19,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.1",
+          "Ad": "Yeni Kırılım",
+          "Yerel_%": 37.0,
+          "Kilit": true,
+          "İlerleme_%": 33.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.2",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 52.0,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.3",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 11.0,
+          "Kilit": false,
+          "İlerleme_%": 18.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.2",
+          "Ad": "BRÜT YÜZEY TAMİR, KARA SIVA VE ALÇI SIVA İŞLERİ",
+          "Yerel_%": 48.9,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.3",
+          "Ad": "SERAMİK KAPLAMA İŞLERİ",
+          "Yerel_%": 14.5,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.4",
+          "Ad": "AHŞAP KAPLAMA İŞLERİ",
+          "Yerel_%": 9.4,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.5",
+          "Ad": "BOYA İŞLERİ",
+          "Yerel_%": 13.7,
+          "Kilit": false,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        }
+      ],
+      "grup_ozet": {
+        "Grup 1": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 19343.47,
+            "Gerceklesme_%": 1.93
+          }
+        ],
+        "Grup 2": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 19343.47,
+            "Gerceklesme_%": 1.93
+          }
+        ],
+        "Grup 3": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 19343.47,
+            "Gerceklesme_%": 1.93
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "proje_id": 1,
+      "guncelleme_tarihi": "2026-12-05",
+      "aciklama": "2. hakediş",
+      "kayit_zamani": "2026-11-23 14:56:04",
+      "bedel": 1000000.0,
+      "toplam_butce": 1000000.0,
+      "toplam_hakedis": 119604.93,
+      "genel_ilerleme": 11.96,
+      "veri": [
+        {
+          "WBS": "DUV",
+          "Ad": "DUVAR KAPLAMA İŞLERİ",
+          "Yerel_%": 100.0,
+          "Kilit": true,
+          "İlerleme_%": 11.96,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "-",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1",
+          "Ad": "İZOLASYON İŞLERİ (ISI,SES VE SU)",
+          "Yerel_%": 13.5,
+          "Kilit": true,
+          "İlerleme_%": 16.86,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.1",
+          "Ad": "1",
+          "Yerel_%": 35.0,
+          "Kilit": true,
+          "İlerleme_%": 10.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.2",
+          "Ad": "2",
+          "Yerel_%": 50.0,
+          "Kilit": true,
+          "İlerleme_%": 17.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3",
+          "Ad": "3",
+          "Yerel_%": 15.0,
+          "Kilit": false,
+          "İlerleme_%": 32.37,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.1",
+          "Ad": "Yeni Kırılım",
+          "Yerel_%": 37.0,
+          "Kilit": true,
+          "İlerleme_%": 47.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.2",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 52.0,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.3",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 11.0,
+          "Kilit": false,
+          "İlerleme_%": 18.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.2",
+          "Ad": "BRÜT YÜZEY TAMİR, KARA SIVA VE ALÇI SIVA İŞLERİ",
+          "Yerel_%": 48.9,
+          "Kilit": true,
+          "İlerleme_%": 15.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.3",
+          "Ad": "SERAMİK KAPLAMA İŞLERİ",
+          "Yerel_%": 14.5,
+          "Kilit": true,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.4",
+          "Ad": "AHŞAP KAPLAMA İŞLERİ",
+          "Yerel_%": 9.4,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.5",
+          "Ad": "BOYA İŞLERİ",
+          "Yerel_%": 13.7,
+          "Kilit": false,
+          "İlerleme_%": 0.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        }
+      ],
+      "grup_ozet": {
+        "Grup 1": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 119604.93,
+            "Gerceklesme_%": 11.96
+          }
+        ],
+        "Grup 2": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 119604.93,
+            "Gerceklesme_%": 11.96
+          }
+        ],
+        "Grup 3": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 119604.93,
+            "Gerceklesme_%": 11.96
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "proje_id": 1,
+      "guncelleme_tarihi": "2026-12-10",
+      "aciklama": "3. hakediş",
+      "kayit_zamani": "2026-11-23 15:08:38",
+      "bedel": 1000000.0,
+      "toplam_butce": 1000000.0,
+      "toplam_hakedis": 298912.43,
+      "genel_ilerleme": 29.89,
+      "veri": [
+        {
+          "WBS": "DUV",
+          "Ad": "DUVAR KAPLAMA İŞLERİ",
+          "Yerel_%": 100.0,
+          "Kilit": true,
+          "İlerleme_%": 29.89,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "-",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1",
+          "Ad": "İZOLASYON İŞLERİ (ISI,SES VE SU)",
+          "Yerel_%": 13.5,
+          "Kilit": true,
+          "İlerleme_%": 31.11,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.1",
+          "Ad": "1",
+          "Yerel_%": 35.0,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.2",
+          "Ad": "2",
+          "Yerel_%": 50.0,
+          "Kilit": true,
+          "İlerleme_%": 35.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3",
+          "Ad": "3",
+          "Yerel_%": 15.0,
+          "Kilit": false,
+          "İlerleme_%": 32.37,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.1",
+          "Ad": "Yeni Kırılım",
+          "Yerel_%": 37.0,
+          "Kilit": true,
+          "İlerleme_%": 47.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.2",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 52.0,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.1.3.3",
+          "Ad": "Yeni Kardeş",
+          "Yerel_%": 11.0,
+          "Kilit": false,
+          "İlerleme_%": 18.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.2",
+          "Ad": "BRÜT YÜZEY TAMİR, KARA SIVA VE ALÇI SIVA İŞLERİ",
+          "Yerel_%": 48.9,
+          "Kilit": true,
+          "İlerleme_%": 15.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.3",
+          "Ad": "SERAMİK KAPLAMA İŞLERİ",
+          "Yerel_%": 14.5,
+          "Kilit": true,
+          "İlerleme_%": 100.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.4",
+          "Ad": "AHŞAP KAPLAMA İŞLERİ",
+          "Yerel_%": 9.4,
+          "Kilit": true,
+          "İlerleme_%": 25.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        },
+        {
+          "WBS": "DUV.5",
+          "Ad": "BOYA İŞLERİ",
+          "Yerel_%": 13.7,
+          "Kilit": false,
+          "İlerleme_%": 11.0,
+          "Grup 1": "-",
+          "Grup 2": "-",
+          "Grup 3": "-",
+          "Birim": "m²",
+          "Metraj": 0.0,
+          "Birim_Fiyat_Katsayi": 0.0
+        }
+      ],
+      "grup_ozet": {
+        "Grup 1": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 298912.43,
+            "Gerceklesme_%": 29.89
+          }
+        ],
+        "Grup 2": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 298912.43,
+            "Gerceklesme_%": 29.89
+          }
+        ],
+        "Grup 3": [
+          {
+            "Grup": "-",
+            "Kalem_Sayisi": 9,
+            "Toplam_Butce": 1000000.0,
+            "Gerceklesen_Hakedis": 298912.43,
+            "Gerceklesme_%": 29.89
+          }
+        ]
+      }
+    }
+  ]
+}
