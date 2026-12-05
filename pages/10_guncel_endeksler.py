@@ -490,5 +490,4 @@ def main():
             )
         else:
             st.info("Soldan Yıl, Ay ve Akaryakıt kaynağını seçip **Verileri Getir** butonuna tıklayın.")
-
-    main()
+main()
