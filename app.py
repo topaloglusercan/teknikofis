@@ -35,6 +35,7 @@ def ana_sayfa():
         * **Performans Analizi:** ESA ve EVA yöntemleriyle proje performans ölçümü.
         * **Fiyat Farkı Simülatörü:** Gecikme matrisi ile fiyat farkı simülasyonu.
         * **Endeks Tahmini:** Stokastik, zaman serisi ve karma algoritmalarla uçtan uca FF projeksiyonu.
+        * **Güncel Endeksler:** TÜİK yapım işleri ve EPDK akaryakıt endekslerini canlı çekme ve hakedişe aktarma.
         * **Pursantaj Revize:** İş artışlarında pursantajların otomatik yeni dağıtımı.
         * **Teklif Karşılaştırma:** TOPSIS algoritmasıyla ideal alt yüklenici seçimi.
         """)
@@ -64,8 +65,9 @@ eski_moduller = [
     st.Page("pages/4_performans_analizi.py", title="Performans Analizi", icon=":material/insights:"),
     st.Page("pages/5_fiyat_farki_simulatoru.py", title="Fiyat Farkı Simülatörü", icon=":material/price_change:"),
     st.Page("pages/9_endeks_tahmini.py", title="Endeks Tahmini", icon=":material/trending_up:"),
+    st.Page("pages/10_guncel_endeksler.py", title="Güncel Endeksler", icon=":material/table_chart:"),
     st.Page("pages/6_pursantaj_revize.py", title="Pursantaj Revize", icon=":material/sync_alt:"),
-    st.Page("pages/7_teklif_karsılastırma.py", title="Teklif Karşılaştırma", icon=":material/balance:") 
+    st.Page("pages/7_teklif_karsılastırma.py", title="Teklif Karşılaştırma", icon=":material/balance:")
 ]
 
 p6_modulleri = [
@@ -74,7 +76,7 @@ p6_modulleri = [
     st.Page("pages/p6_lag_analizi.py", title="P6 Lag Analizi", icon=":material/hourglass_empty:"),
     st.Page("pages/p6_gereksiz_baglar.py", title="P6 Gereksiz Bağ Analizi", icon=":material/link_off:"),
     st.Page("pages/p6_aktivite_kodu_analizi.py", title="P6 Aktivite Kodu Analizi", icon=":material/dashboard:"),
-    st.Page("pages/p6_change_log.py", title="P6 Change Log", icon=":material/history:"), # <-- İŞTE BU VİRGÜLÜ EKLEMELİSİN
+    st.Page("pages/p6_change_log.py", title="P6 Change Log", icon=":material/history:"),
     st.Page("pages/p6_ilerleme_analizi.py", title="P6 İlerleme Analizi", icon=":material/donut_small:")
 ]
 
@@ -88,4 +90,3 @@ pg = st.navigation(sayfalar)
 st.sidebar.markdown("<h3 style='text-align: center; color: #1f77b4;'>TEKNİK OFİS PORTALI</h3>", unsafe_allow_html=True)
 st.sidebar.markdown("---")
 pg.run()
-
