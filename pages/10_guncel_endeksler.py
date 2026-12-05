@@ -1,3 +1,4 @@
+from datetime import datetime
 import io
 import re
 import json
@@ -386,7 +387,9 @@ def main():
     col_sol, col_sag = st.columns([1.1, 3.2], gap="large")
 
     with col_sol:
-        yil = st.selectbox("Yıl Seçiniz:", list(range(2026, 2012, -1)), index=0)
+        mevcut_yil = datetime.now().year
+        yil_listesi = list(range(mevcut_yil + 1, 2012, -1))
+        yil = st.selectbox("Yıl Seçiniz:", yil_listesi, index=1)
         ay = st.selectbox("Ay Seçiniz:", AYLAR, index=10)  # Varsayılan: KASIM
 
         st.caption(f"İşçilik (I) Baz Yılı: **{'2025=100' if yil >= 2025 else '2003=100'}** (Otomatik)")
