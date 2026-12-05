@@ -491,6 +491,4 @@ def main():
         else:
             st.info("Soldan Yıl, Ay ve Akaryakıt kaynağını seçip **Verileri Getir** butonuna tıklayın.")
 
-
-if __name__ == "__main__":
     main()
