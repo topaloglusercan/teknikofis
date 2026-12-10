@@ -68,11 +68,6 @@
     textarea { resize: vertical; min-height: 80px; }
     select option { background: var(--surface); }
 
-    /* CHECKBOX */
-    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; user-select: none; }
-    .checkbox-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent-blue); cursor: pointer; margin: 0; }
-    .checkbox-row span { font-size: 12px; color: var(--text-dim); font-weight: 500; }
-
     /* TARİH İKONU */
     input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.6); cursor: pointer; }
 
@@ -280,14 +275,18 @@
               </select>
             </div>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-4">
             <label>Açıklama / Notlar</label>
             <textarea id="f-aciklama" placeholder="Saha bilgileri, özel notlar..." rows="4" onchange="updatePreview()" oninput="updatePreview()"></textarea>
           </div>
-          <label class="checkbox-row">
-            <input type="checkbox" id="f-imza-goster" checked onchange="updatePreview()" />
-            <span>Tutanakta imza bloğu gösterilsin</span>
-          </label>
+          <div class="form-group">
+            <label>İmza Bloğu</label>
+            <select id="f-imza-modu" onchange="updatePreview()">
+              <option value="tam">Standart (Yazılı ve Tarihli)</option>
+              <option value="bos">Boş Kutular (Yazısız)</option>
+              <option value="yok">Gösterme (İmza Bloğu Yok)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -761,7 +760,6 @@ async function dbYukle() {
   const projeler   = await idbGet(STORE_META, 'projeler')  || [];
   const ayarlar    = await idbGet(STORE_META, 'ayarlar')   || { sirket: '', logo: '', evrakNoPrefix: '' };
 
-  // Eski kayıtlardan kalan "DANIŞMAN" değerlerini temizle
   let ayarGuncellendi = false;
   if ((ayarlar.sirket || '').trim().toUpperCase() === 'DANIŞMAN') {
     ayarlar.sirket = '';
@@ -987,7 +985,7 @@ function buildPdfHtml(data) {
     (data.kalemler||[]).reduce((a,k) => a+(+k.miktar||0)*(+k.birim_fiyat||0),0));
   const sirket  = db.ayarlar.sirket || '';
   const logo    = db.ayarlar.logo   || '';
-  const imzaGoster = data.imza_goster !== false;
+  const imzaModu = data.imza_modu || (data.imza_goster === false ? 'yok' : 'tam');
 
   const kalemRows = (data.kalemler||[]).map(k => `
     <tr>
@@ -1010,7 +1008,9 @@ function buildPdfHtml(data) {
       ${sirket ? `<div style="font-size:11px;color:#6b7280;text-align:right">${sirket}</div>` : ''}
     </div>` : '';
 
-  const imzaHTML = imzaGoster ? `
+  let imzaHTML = '';
+  if (imzaModu === 'tam') {
+    imzaHTML = `
       <div style="margin-top:40px">
         <table style="width:100%; border-collapse:collapse; text-align:center; font-size:11px; table-layout:fixed;">
           <colgroup>
@@ -1049,7 +1049,30 @@ function buildPdfHtml(data) {
             <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
           </tr>
         </table>
-      </div>` : '';
+      </div>`;
+  } else if (imzaModu === 'bos') {
+    imzaHTML = `
+      <div style="margin-top:40px">
+        <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+          <colgroup>
+            <col style="width:28%;">
+            <col style="width:2%;">
+            <col style="width:17.5%;">
+            <col style="width:17.5%;">
+            <col style="width:17.5%;">
+            <col style="width:17.5%;">
+          </colgroup>
+          <tr>
+            <td style="height:120px; border:1px solid #000;"></td>
+            <td style="border:none;"></td>
+            <td style="height:120px; border:1px solid #000;"></td>
+            <td style="height:120px; border:1px solid #000;"></td>
+            <td style="height:120px; border:1px solid #000;"></td>
+            <td style="height:120px; border:1px solid #000;"></td>
+          </tr>
+        </table>
+      </div>`;
+  }
 
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.5;padding:28px 32px;background:#fff">
@@ -1146,7 +1169,7 @@ function formVerisi() {
     taseron_id:  document.getElementById('f-taseron').value,
     isveren_id:  document.getElementById('f-isveren').value,
     aciklama:    document.getElementById('f-aciklama').value,
-    imza_goster: document.getElementById('f-imza-goster').checked,
+    imza_modu:   document.getElementById('f-imza-modu').value,
     kalemler:    kalemler,
     foto1: fotografBase64[1] || null,
     foto2: fotografBase64[2] || null,
@@ -1196,7 +1219,7 @@ async function tutanakKaydet() {
       id, cins: data.cins, tarih: data.tarih,
       proje_id: data.proje_id, konum: data.konum,
       taseron_id: data.taseron_id, isveren_id: data.isveren_id,
-      aciklama: data.aciklama, imza_goster: data.imza_goster,
+      aciklama: data.aciklama, imza_modu: data.imza_modu,
       kalemler: data.kalemler,
       evrak_no: data.evrak_no, zaman_muhru: data.zaman_muhru,
       olusturma: data.olusturma,
@@ -1272,7 +1295,7 @@ async function pdfIndir() {
 function tutanakTemizle() {
   document.getElementById('f-cins').value  = 'EKLENTİ';
   document.getElementById('f-tarih').value = new Date().toISOString().split('T')[0];
-  document.getElementById('f-imza-goster').checked = true;
+  document.getElementById('f-imza-modu').value = 'tam';
   ['f-proje','f-konum','f-taseron','f-isveren','f-aciklama'].forEach(id => {
     const el = document.getElementById(id); if(el) el.value='';
   });
@@ -1305,7 +1328,7 @@ async function sablonOlarakYukle(id) {
     document.getElementById('f-taseron').value = t.taseron_id || '';
     document.getElementById('f-isveren').value = t.isveren_id || '';
     document.getElementById('f-aciklama').value = t.aciklama || '';
-    document.getElementById('f-imza-goster').checked = t.imza_goster !== false;
+    document.getElementById('f-imza-modu').value = t.imza_modu || (t.imza_goster === false ? 'yok' : 'tam');
 
     kalemler = JSON.parse(JSON.stringify(t.kalemler || []));
     if(kalemler.length === 0) kalemler = [{ grup: KALEM_GRUPLARI[0], tanim: '', miktar: 0, birim: BIRIMLER[0], birim_fiyat: 0 }];
