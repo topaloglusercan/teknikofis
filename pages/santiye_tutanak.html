@@ -67,8 +67,13 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-blue); }
     textarea { resize: vertical; min-height: 80px; }
     select option { background: var(--surface); }
-    
-    /* YENİ: TARİH İKONUNU BEYAZ/GRİ YAPAR */
+
+    /* CHECKBOX */
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; user-select: none; }
+    .checkbox-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent-blue); cursor: pointer; margin: 0; }
+    .checkbox-row span { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+
+    /* TARİH İKONU */
     input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.6); cursor: pointer; }
 
     /* BUTTONS */
@@ -133,14 +138,12 @@
     /* PDF PREVIEW */
     .pdf-preview { background: #ffffff; color: #1f2937; padding: 32px; border-radius: 8px; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
 
-    /* Fotoğraf gridini mobilde de 2 sütun tutmak için özel sınıf */
     .foto-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
-    /* Dosya yükleme butonunu mobil uyumlu ve şık yap */
     input[type="file"] {
       padding: 6px;
       font-size: 11px;
@@ -279,8 +282,12 @@
           </div>
           <div class="form-group">
             <label>Açıklama / Notlar</label>
-            <textarea id="f-aciklama" placeholder="Saha bilgileri, özel notlar..." rows="3" onchange="updatePreview()" oninput="updatePreview()"></textarea>
+            <textarea id="f-aciklama" placeholder="Saha bilgileri, özel notlar..." rows="4" onchange="updatePreview()" oninput="updatePreview()"></textarea>
           </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="f-imza-goster" checked onchange="updatePreview()" />
+            <span>Tutanakta imza bloğu gösterilsin</span>
+          </label>
         </div>
       </div>
 
@@ -509,7 +516,7 @@
         <div class="grid" style="gap:14px">
           <div class="form-group">
             <label>Şirket / Yetkili Adı</label>
-            <input type="text" id="s-sirket" placeholder="örn: ABC İnşaat A.Ş." oninput="ayarlariKaydet()" />
+            <input type="text" id="s-sirket" placeholder="örn: MAKSEM YAPI TİC. A.Ş." oninput="ayarlariKaydet()" />
           </div>
           <div class="form-group">
             <label>Başlık Logosu</label>
@@ -521,8 +528,8 @@
             <div style="font-size:11px;color:var(--text-muted);margin-top:4px">PNG/JPG/SVG — PDF'in sağ üst köşesinde görünür. Önerilen: yatay format, max 300×80 px.</div>
           </div>
           <div class="form-group">
-            <label>Evrak No Öneki</label>
-            <input type="text" id="s-evrakno-prefix" placeholder="örn: ABC-2025" oninput="ayarlariKaydet()" />
+            <label>Evrak No Öneki (Boş bırakılırsa Şirket Adından alınır)</label>
+            <input type="text" id="s-evrakno-prefix" placeholder="örn: MAKSEM veya ABC-2026" oninput="ayarlariKaydet()" />
           </div>
         </div>
       </div>
@@ -638,8 +645,23 @@ function zamanMuhrU(d) {
   return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}${pad(d.getHours())}${pad(d.getMinutes())}`;
 }
 
+function aktifEvrakOneki() {
+  const ozelOnek = (db.ayarlar.evrakNoPrefix || '').trim();
+  if (ozelOnek && ozelOnek.toUpperCase() !== 'DANIŞMAN') {
+    return ozelOnek;
+  }
+  const sirket = (db.ayarlar.sirket || '').trim();
+  if (sirket && sirket.toUpperCase() !== 'DANIŞMAN') {
+    return sirket.split(/\s+/)[0].toLocaleUpperCase('tr-TR');
+  }
+  return 'SNT';
+}
+
 function evrakNoUret(prefix) {
-  return `${prefix || 'SNT'}-${zamanMuhrU()}`;
+  const onek = (prefix && prefix.trim() && prefix.trim().toUpperCase() !== 'DANIŞMAN')
+    ? prefix.trim()
+    : aktifEvrakOneki();
+  return `${onek}-${zamanMuhrU()}`;
 }
 
 // ============================================================
@@ -647,9 +669,9 @@ function evrakNoUret(prefix) {
 // ============================================================
 const IDB_NAME    = 'SantiyeDB';
 const IDB_VER     = 2;
-const STORE_META  = 'meta';       
-const STORE_TUT   = 'tutanaklar'; 
-const STORE_FOTO  = 'fotolar';    
+const STORE_META  = 'meta';
+const STORE_TUT   = 'tutanaklar';
+const STORE_FOTO  = 'fotolar';
 
 let idb = null;
 
@@ -662,7 +684,7 @@ function idbAc() {
       if (!db.objectStoreNames.contains(STORE_META))  db.createObjectStore(STORE_META);
       if (!db.objectStoreNames.contains(STORE_TUT))   db.createObjectStore(STORE_TUT, { keyPath: 'id' });
       if (!db.objectStoreNames.contains(STORE_FOTO)) {
-        const fs = db.createObjectStore(STORE_FOTO, { keyPath: 'key' }); 
+        const fs = db.createObjectStore(STORE_FOTO, { keyPath: 'key' });
         fs.createIndex('tutanak_id', 'tutanak_id', { unique: false });
       }
     };
@@ -729,18 +751,34 @@ function idbDeleteByIndex(store, index, val) {
 }
 
 // ============================================================
-// db RAM objesi  
+// db RAM objesi
 // ============================================================
-let db = { firmalar: [], projeler: [], tutanaklar: [], ayarlar: { sirket: '', logo: '', evrakNoPrefix: 'SNT' } };
+let db = { firmalar: [], projeler: [], tutanaklar: [], ayarlar: { sirket: '', logo: '', evrakNoPrefix: '' } };
 
 async function dbYukle() {
   await idbAc();
-  const firmalar  = await idbGet(STORE_META, 'firmalar')  || [];
-  const projeler  = await idbGet(STORE_META, 'projeler')  || [];
-  const ayarlar   = await idbGet(STORE_META, 'ayarlar')   || { sirket: '', logo: '', evrakNoPrefix: 'SNT' };
+  const firmalar   = await idbGet(STORE_META, 'firmalar')  || [];
+  const projeler   = await idbGet(STORE_META, 'projeler')  || [];
+  const ayarlar    = await idbGet(STORE_META, 'ayarlar')   || { sirket: '', logo: '', evrakNoPrefix: '' };
+
+  // Eski kayıtlardan kalan "DANIŞMAN" değerlerini temizle
+  let ayarGuncellendi = false;
+  if ((ayarlar.sirket || '').trim().toUpperCase() === 'DANIŞMAN') {
+    ayarlar.sirket = '';
+    ayarGuncellendi = true;
+  }
+  if ((ayarlar.evrakNoPrefix || '').trim().toUpperCase() === 'DANIŞMAN') {
+    ayarlar.evrakNoPrefix = '';
+    ayarGuncellendi = true;
+  }
+
   const tutanaklar = await idbGetAll(STORE_TUT);
   tutanaklar.sort((a,b) => b.id - a.id);
   db = { firmalar, projeler, tutanaklar, ayarlar };
+
+  if (ayarGuncellendi) {
+    await dbMetaKaydet();
+  }
 }
 
 async function dbMetaKaydet() {
@@ -750,7 +788,7 @@ async function dbMetaKaydet() {
 }
 
 // ============================================================
-// FOTOĞRAF KAYDET / YÜKLe  
+// FOTOĞRAF KAYDET / YÜKLE
 // ============================================================
 async function fotoKaydet(tutanak_id, no, base64) {
   if (!base64) return;
@@ -761,7 +799,7 @@ async function fotolariGetir(tutanak_id) {
   const kayitlar = await idbGetByIndex(STORE_FOTO, 'tutanak_id', tutanak_id);
   const sonuc = {};
   kayitlar.forEach(k => { sonuc[k.no] = k.data; });
-  return sonuc; 
+  return sonuc;
 }
 
 async function fotolariSil(tutanak_id) {
@@ -829,7 +867,7 @@ function formatSayi(val) {
   if (!val && val !== 0) return '';
   const n = +val;
   if (isNaN(n) || n === 0) return '';
-  const str = n.toFixed(10).replace(/\.?0+$/, ''); 
+  const str = n.toFixed(10).replace(/\.?0+$/, '');
   const [tam, ondalik] = str.split('.');
   const tamStr = parseInt(tam).toLocaleString('tr-TR');
   return ondalik ? `${tamStr},${ondalik}` : tamStr;
@@ -948,7 +986,8 @@ function buildPdfHtml(data) {
   const toplam  = new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2}).format(
     (data.kalemler||[]).reduce((a,k) => a+(+k.miktar||0)*(+k.birim_fiyat||0),0));
   const sirket  = db.ayarlar.sirket || '';
-  const logo    = db.ayarlar.logo   || ''; 
+  const logo    = db.ayarlar.logo   || '';
+  const imzaGoster = data.imza_goster !== false;
 
   const kalemRows = (data.kalemler||[]).map(k => `
     <tr>
@@ -970,6 +1009,47 @@ function buildPdfHtml(data) {
       ${logo ? `<img src="${logo}" style="max-height:56px;max-width:180px;object-fit:contain" />` : ''}
       ${sirket ? `<div style="font-size:11px;color:#6b7280;text-align:right">${sirket}</div>` : ''}
     </div>` : '';
+
+  const imzaHTML = imzaGoster ? `
+      <div style="margin-top:40px">
+        <table style="width:100%; border-collapse:collapse; text-align:center; font-size:11px; table-layout:fixed;">
+          <colgroup>
+            <col style="width:28%;">
+            <col style="width:2%;">
+            <col style="width:17.5%;">
+            <col style="width:17.5%;">
+            <col style="width:17.5%;">
+            <col style="width:17.5%;">
+          </colgroup>
+          <tr>
+            <td style="border:1px solid #000; padding:8px 4px; font-weight:bold; vertical-align:middle; line-height:1.3;">
+              TESLİM EDEN (TAŞERON)<br>
+              <span style="font-weight:normal; font-size:10px;">${taseron}</span>
+            </td>
+            <td style="border:none;"></td>
+            <td colspan="4" style="border:1px solid #000; padding:8px 4px; font-weight:bold; vertical-align:middle; line-height:1.3;">
+              TESLİM ALAN (İŞVEREN)<br>
+              <span style="font-weight:normal; font-size:10px;">${isveren}</span>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="2" style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">
+              ....... / ....... / 202..
+            </td>
+            <td rowspan="2" style="border:none;"></td>
+            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Saha Mühendisi</td>
+            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Teknik Ofis</td>
+            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Şantiye Şefi</td>
+            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Proje Müdürü</td>
+          </tr>
+          <tr>
+            <td style="height:75px; border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
+            <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
+            <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
+            <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
+          </tr>
+        </table>
+      </div>` : '';
 
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;color:#1f2937;line-height:1.5;padding:28px 32px;background:#fff">
@@ -1035,7 +1115,7 @@ function buildPdfHtml(data) {
       ${data.aciklama ? `
         <div style="margin-bottom:36px">
           <div style="font-weight:bold;font-size:13px;margin-bottom:6px;color:#374151">AÇIKLAMA / NOTLAR:</div>
-          <div style="font-size:13px;color:#4b5563;background:#f9fafb;padding:12px;border-radius:6px;border:1px solid #e5e7eb">${data.aciklama}</div>
+          <div style="font-size:13px;color:#4b5563;background:#f9fafb;padding:12px;border-radius:6px;border:1px solid #e5e7eb;white-space:pre-wrap;word-break:break-word">${data.aciklama}</div>
         </div>` : ''}
       ${(data.foto1||data.foto2||data.foto3||data.foto4) ? `
         <div style="margin-bottom:40px">
@@ -1049,45 +1129,7 @@ function buildPdfHtml(data) {
             ${data.foto4?`<img src="${data.foto4}" style="width:49%;height:260px;object-fit:cover;border-radius:6px;border:2px solid #e5e7eb"/>`:``}
           </div>`:''}
         </div>` : ''}
-      <div style="margin-top:40px">
-        <table style="width:100%; border-collapse:collapse; text-align:center; font-size:11px; table-layout:fixed;">
-          <colgroup>
-            <col style="width:28%;">
-            <col style="width:2%;">
-            <col style="width:17.5%;">
-            <col style="width:17.5%;">
-            <col style="width:17.5%;">
-            <col style="width:17.5%;">
-          </colgroup>
-          <tr>
-            <td style="border:1px solid #000; padding:8px 4px; font-weight:bold; vertical-align:middle; line-height:1.3;">
-              TESLİM EDEN (TAŞERON)<br>
-              <span style="font-weight:normal; font-size:10px;">${taseron}</span>
-            </td>
-            <td style="border:none;"></td>
-            <td colspan="4" style="border:1px solid #000; padding:8px 4px; font-weight:bold; vertical-align:middle; line-height:1.3;">
-              TESLİM ALAN (İŞVEREN)<br>
-              <span style="font-weight:normal; font-size:10px;">${isveren}</span>
-            </td>
-          </tr>
-          <tr>
-            <td rowspan="2" style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">
-              ....... / ....... / 202..
-            </td>
-            <td rowspan="2" style="border:none;"></td>
-            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Saha Mühendisi</td>
-            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Teknik Ofis</td>
-            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Şantiye Şefi</td>
-            <td style="border:1px solid #000; padding:4px 2px; font-weight:bold; font-size:10px; height:25px; vertical-align:middle;">Proje Müdürü</td>
-          </tr>
-          <tr>
-            <td style="height:75px; border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
-            <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
-            <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
-            <td style="border:1px solid #000; vertical-align:bottom; text-align:right; padding:6px; font-size:10px; font-weight:bold;">....... / ....... / 202..</td>
-          </tr>
-        </table>
-      </div>
+      ${imzaHTML}
     </div>`;
 }
 
@@ -1104,6 +1146,7 @@ function formVerisi() {
     taseron_id:  document.getElementById('f-taseron').value,
     isveren_id:  document.getElementById('f-isveren').value,
     aciklama:    document.getElementById('f-aciklama').value,
+    imza_goster: document.getElementById('f-imza-goster').checked,
     kalemler:    kalemler,
     foto1: fotografBase64[1] || null,
     foto2: fotografBase64[2] || null,
@@ -1141,8 +1184,7 @@ async function tutanakKaydet() {
   try {
     const data = formVerisi();
     if (!formValidasyonu(data)) { btn.disabled=false; btn.textContent='💾 Kaydet'; return; }
-    
-    // Evrak no kontrolü
+
     const mevcutMu = db.tutanaklar.find(t => t.evrak_no === data.evrak_no);
     if (mevcutMu) {
       toast(`Bu tutanak (${data.evrak_no}) zaten arşive kaydedilmiş!`, 'error');
@@ -1154,21 +1196,22 @@ async function tutanakKaydet() {
       id, cins: data.cins, tarih: data.tarih,
       proje_id: data.proje_id, konum: data.konum,
       taseron_id: data.taseron_id, isveren_id: data.isveren_id,
-      aciklama: data.aciklama, kalemler: data.kalemler,
+      aciklama: data.aciklama, imza_goster: data.imza_goster,
+      kalemler: data.kalemler,
       evrak_no: data.evrak_no, zaman_muhru: data.zaman_muhru,
       olusturma: data.olusturma,
       toplam: toplamHesapla(),
       foto_var: !!(data.foto1||data.foto2||data.foto3||data.foto4)
     };
-    
+
     await idbPut(STORE_TUT, null, kayit);
     for (const no of [1,2,3,4]) {
       if (fotografBase64[no]) await fotoKaydet(id, no, fotografBase64[no]);
     }
-    
+
     db.tutanaklar.unshift(kayit);
     updateNavCount();
-    
+
     toast(`✅ ${data.evrak_no} arşive başarıyla kaydedildi.`);
   } catch(err) {
     console.error(err);
@@ -1179,7 +1222,7 @@ async function tutanakKaydet() {
 }
 
 // ============================================================
-// PDF İNDİR (Sadece bilgisayara indirir, arşive gizli kayıt yapmaz)
+// PDF İNDİR
 // ============================================================
 async function pdfIndir() {
   const btn = document.getElementById('pdf-btn');
@@ -1229,6 +1272,7 @@ async function pdfIndir() {
 function tutanakTemizle() {
   document.getElementById('f-cins').value  = 'EKLENTİ';
   document.getElementById('f-tarih').value = new Date().toISOString().split('T')[0];
+  document.getElementById('f-imza-goster').checked = true;
   ['f-proje','f-konum','f-taseron','f-isveren','f-aciklama'].forEach(id => {
     const el = document.getElementById(id); if(el) el.value='';
   });
@@ -1240,10 +1284,9 @@ function tutanakTemizle() {
     document.getElementById(`foto${n}-preview`).style.display = 'none';
     document.getElementById(`foto${n}-input`).value = '';
   });
-  
-  // Sıfırdan bir form oluşturulduğu için yeni evrak no ver!
-  activeEvrakNo = evrakNoUret(db.ayarlar.evrakNoPrefix);
-  
+
+  activeEvrakNo = evrakNoUret();
+
   updatePreview();
   toast('Form temizlendi.');
 }
@@ -1254,8 +1297,7 @@ function tutanakTemizle() {
 async function sablonOlarakYukle(id) {
     const t = db.tutanaklar.find(x => x.id === id);
     if (!t) return;
-    
-    // Verileri forma doldur
+
     document.getElementById('f-cins').value = t.cins || 'EKLENTİ';
     document.getElementById('f-tarih').value = t.tarih || '';
     document.getElementById('f-proje').value = t.proje_id || '';
@@ -1263,12 +1305,12 @@ async function sablonOlarakYukle(id) {
     document.getElementById('f-taseron').value = t.taseron_id || '';
     document.getElementById('f-isveren').value = t.isveren_id || '';
     document.getElementById('f-aciklama').value = t.aciklama || '';
-    
-    kalemler = JSON.parse(JSON.stringify(t.kalemler || [])); // derin kopya
+    document.getElementById('f-imza-goster').checked = t.imza_goster !== false;
+
+    kalemler = JSON.parse(JSON.stringify(t.kalemler || []));
     if(kalemler.length === 0) kalemler = [{ grup: KALEM_GRUPLARI[0], tanim: '', miktar: 0, birim: BIRIMLER[0], birim_fiyat: 0 }];
     renderKalemler();
-    
-    // YENİ: IndexedDB'den eski tutanağın fotoğraflarını çek ve global state'e (fotografBase64) ata
+
     const eskiFotolar = await fotolariGetir(id);
     fotografBase64 = {
         1: eskiFotolar[1] || null,
@@ -1277,14 +1319,11 @@ async function sablonOlarakYukle(id) {
         4: eskiFotolar[4] || null
     };
 
-    // YENİ: Fotoğrafları DOM (HTML) önizleme kutularına yerleştir
     [1, 2, 3, 4].forEach(n => {
         const previewWrap = document.getElementById(`foto${n}-preview`);
         const imgEl = document.getElementById(`foto${n}-img`);
         const inputEl = document.getElementById(`foto${n}-input`);
-        
-        // Yeni dosya seçilmemiş gibi görünmesi için input'u sıfırlıyoruz ama base64 hafızada kalıyor
-        inputEl.value = ''; 
+        inputEl.value = '';
 
         if (fotografBase64[n]) {
             imgEl.src = fotografBase64[n];
@@ -1295,14 +1334,12 @@ async function sablonOlarakYukle(id) {
         }
     });
 
-    // EN KRİTİK NOKTA: Evrak No o anki zamana göre yeniden üretilir (çakışma olmaz)
-    activeEvrakNo = evrakNoUret(db.ayarlar.evrakNoPrefix);
-    
+    activeEvrakNo = evrakNoUret();
+
     updatePreview();
     showPage('tutanak');
     toast(`Şablon başarıyla yüklendi! Yeni evrak no: ${activeEvrakNo}`);
 }
-
 
 // ============================================================
 // ARŞİV + FİLTRELEME
@@ -1334,7 +1371,6 @@ function arsivFiltreSelectleriDoldur() {
   firmaEl.innerHTML  = '<option value="">Tümü</option>'+db.firmalar.map(f=>`<option value="${f.id}"${f.id==sf?' selected':''}>${f.adi}</option>`).join('');
 }
 
-// Ortak filtreleme fonksiyonu (Hem HTML tablo için hem de Excel/Toplu PDF için kullanılır)
 function getFiltrelenmisArsiv() {
   const q = arsivFiltreSorgusu();
   return db.tutanaklar.filter(t => {
@@ -1401,7 +1437,6 @@ function renderArsivSonuc(liste) {
         <td class="font-mono" style="font-size:12px;color:var(--accent-blue);white-space:nowrap">${formatTL(t.toplam)}</td>
         <td>
           <div class="flex gap-2">
-            <!-- YENİ: Şablon ve Tekil PDF indirme butonları yerleştirildi -->
             <button class="btn btn-ghost btn-sm btn-icon" onclick="sablonOlarakYukle(${t.id})" title="Şablon Olarak Yükle (Kopyala)">📑</button>
             <button class="btn btn-ghost btn-sm btn-icon" onclick="arsivdenPdfAl(${t.id})" title="PDF Olarak İndir" style="color:var(--accent-blue)">⬇</button>
             <button class="btn btn-ghost btn-sm btn-icon" onclick="arsivDetayAc(${t.id})" title="Detaylı İncele">👁</button>
@@ -1418,7 +1453,6 @@ function renderArsivSonuc(liste) {
   document.getElementById('arsiv-sonuc-bilgi').textContent=`${db.tutanaklar.length} kayıttan ${liste.length} sonuç`;
 }
 
-// Arşivden tek tutanak sil
 async function tutanakSil(id) {
   if (!confirm('Bu tutanak silinecek. Fotoğrafları da silinir. Emin misiniz?')) return;
   await idbDelete(STORE_TUT, id);
@@ -1479,7 +1513,7 @@ async function arsivDetayAc(id) {
         <div><span style="color:var(--text-muted)">Taşeron:</span> ${taseron}</div>
         <div><span style="color:var(--text-muted)">İşveren:</span> ${isveren}</div>
       </div>
-      ${t.aciklama?`<div style="background:var(--bg);padding:10px;border-radius:6px;font-size:12px;color:var(--text-dim);margin-bottom:14px">${t.aciklama}</div>`:''}
+      ${t.aciklama?`<div style="background:var(--bg);padding:10px;border-radius:6px;font-size:12px;color:var(--text-dim);margin-bottom:14px;white-space:pre-wrap;word-break:break-word">${t.aciklama}</div>`:''}
       <table style="width:100%;border-collapse:collapse;font-size:12px">
         <thead><tr style="background:var(--bg)">
           <th style="padding:8px 10px;border:1px solid var(--border);text-align:left">Grup</th>
@@ -1507,7 +1541,7 @@ function arsivExcelIndir() {
       toast('İndirilecek kayıt bulunamadı.', 'error');
       return;
   }
-  
+
   const zm = t => { const z=t.zaman_muhru||''; return z.length===12?`${z.slice(6,8)}.${z.slice(4,6)}.${z.slice(0,4)} ${z.slice(8,10)}:${z.slice(10,12)}`:''};
   const satirlar=[['Evrak No','Zaman Mührü','Tür','Proje','Taşeron','İşveren','Konum','Tarih','Toplam TL','Açıklama']];
   liste.forEach(t=>satirlar.push([
@@ -1525,24 +1559,23 @@ function arsivExcelIndir() {
 }
 
 // ============================================================
-// TOPLU PDF İNDİR (Filtrelenmiş kayıtların tümünü birleştirir)
+// TOPLU PDF İNDİR
 // ============================================================
 async function topluPdfIndir() {
     const liste = getFiltrelenmisArsiv();
-    
+
     if (liste.length === 0) {
         toast('İndirilecek kayıt bulunamadı! Önce filtreleri kontrol edin.', 'error');
         return;
     }
-    
+
     toast(`Toplu PDF hazırlanıyor (${liste.length} adet). Lütfen sekmeyi kapatmayın...`);
-    
+
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF('p', 'mm', 'a4');
     const pdfW = pdf.internal.pageSize.getWidth();
     const pdfH = pdf.internal.pageSize.getHeight();
-    
-    // html2canvas kütüphanesini yükle
+
     await new Promise((res, rej) => {
         if (window.html2canvas) { res(); return; }
         const s = document.createElement('script');
@@ -1550,38 +1583,32 @@ async function topluPdfIndir() {
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
 
-    // Her bir tutanağı sırayla render et
     for (let i = 0; i < liste.length; i++) {
         const t = liste[i];
-        
-        // Fotoğrafları DB'den çek
         const fotolar = await fotolariGetir(t.id);
         const data = { ...t, foto1:fotolar[1]||null, foto2:fotolar[2]||null, foto3:fotolar[3]||null, foto4:fotolar[4]||null };
-        
+
         const htmlIcerigi = buildPdfHtml(data);
         const container = document.createElement('div');
         container.style.cssText = 'position:absolute;left:-9999px;top:0;width:800px;background:#fff;';
         container.innerHTML = htmlIcerigi;
         document.body.appendChild(container);
-        
+
         const canvas = await html2canvas(container, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
         document.body.removeChild(container);
-        
+
         const imgData = canvas.toDataURL('image/png');
         let fw = pdfW, fh = (canvas.height * fw) / canvas.width, xOff = 0;
         if (fh > pdfH) { const r = pdfH / fh; fh = pdfH; fw = fw * r; xOff = (pdfW - fw) / 2; }
-        
-        // İlk sayfa hariç yeni sayfa ekle
+
         if (i > 0) pdf.addPage();
         pdf.addImage(imgData, 'PNG', xOff, 0, fw, fh);
     }
-    
+
     pdf.save(`Toplu_Tutanak_Arsivi_${zamanMuhrU()}.pdf`);
     toast(`✅ ${liste.length} adet tutanak tek bir PDF'te birleştirildi.`);
 }
 
-
-// Tekil PDF İndirme Fonksiyonu
 async function arsivdenPdfAl(id) {
   const t = db.tutanaklar.find(x=>x.id===id);
   if (!t) return;
@@ -1745,8 +1772,8 @@ function renderProjeler() {
 // AYARLAR
 // ============================================================
 function ayarlariYukle() {
-  document.getElementById('s-sirket').value=db.ayarlar.sirket||'';
-  document.getElementById('s-evrakno-prefix').value=db.ayarlar.evrakNoPrefix||'SNT';
+  document.getElementById('s-sirket').value = db.ayarlar.sirket || '';
+  document.getElementById('s-evrakno-prefix').value = db.ayarlar.evrakNoPrefix || '';
   if (db.ayarlar.logo) {
     document.getElementById('logo-preview-img').src = db.ayarlar.logo;
     document.getElementById('logo-preview-wrap').style.display = 'block';
@@ -1794,14 +1821,13 @@ async function idbBoyutGoster() {
 }
 
 async function ayarlariKaydet() {
-  db.ayarlar.sirket=document.getElementById('s-sirket').value;
-  db.ayarlar.evrakNoPrefix=document.getElementById('s-evrakno-prefix').value||'SNT';
-  
-  // Ana formda üzerinde çalışılan tutanak henüz arşive kaydedilmemişse prefixi canlı güncelle
-  if(!db.tutanaklar.find(t=>t.evrak_no === activeEvrakNo)){
-      activeEvrakNo = evrakNoUret(db.ayarlar.evrakNoPrefix);
+  db.ayarlar.sirket = document.getElementById('s-sirket').value;
+  db.ayarlar.evrakNoPrefix = document.getElementById('s-evrakno-prefix').value.trim();
+
+  if (!db.tutanaklar.find(t => t.evrak_no === activeEvrakNo)) {
+      activeEvrakNo = evrakNoUret();
   }
-  
+
   await dbMetaKaydet();
   updatePreview();
 }
@@ -1824,7 +1850,7 @@ async function veriYukle(event) {
       if(!parsed.firmalar||!parsed.projeler) throw new Error('Geçersiz format');
       db.firmalar=parsed.firmalar||[];
       db.projeler=parsed.projeler||[];
-      db.ayarlar=parsed.ayarlar||{sirket:'',logo:'',evrakNoPrefix:'SNT'};
+      db.ayarlar=parsed.ayarlar||{sirket:'',logo:'',evrakNoPrefix:''};
       await dbMetaKaydet();
       const tx=(await idbAc()).transaction(STORE_TUT,'readwrite');
       tx.objectStore(STORE_TUT).clear();
@@ -1836,12 +1862,12 @@ async function veriYukle(event) {
       }
       db.tutanaklar=parsed.tutanaklar||[];
       db.tutanaklar.sort((a,b)=>b.id-a.id);
-      
-      activeEvrakNo = evrakNoUret(db.ayarlar.evrakNoPrefix);
-      
+
+      activeEvrakNo = evrakNoUret();
+
       selectleriDoldur(); renderFirmalar(); renderProjeler(); renderArsiv(); ayarlariYukle();
       updatePreview();
-      
+
       toast(`✅ Yedek yüklendi: ${db.tutanaklar.length} tutanak, ${db.firmalar.length} firma.`);
     }catch(err){toast('Yedek dosyası okunamadı: '+err.message,'error');}
   };
@@ -1854,8 +1880,8 @@ async function tumVeriyiSil() {
   const tx=db2.transaction([STORE_META,STORE_TUT,STORE_FOTO],'readwrite');
   [STORE_META,STORE_TUT,STORE_FOTO].forEach(s=>tx.objectStore(s).clear());
   tx.oncomplete=async()=>{
-    db={firmalar:[],projeler:[],tutanaklar:[],ayarlar:{sirket:'',logo:'',evrakNoPrefix:'SNT'}};
-    activeEvrakNo = evrakNoUret('SNT');
+    db={firmalar:[],projeler:[],tutanaklar:[],ayarlar:{sirket:'',logo:'',evrakNoPrefix:''}};
+    activeEvrakNo = evrakNoUret();
     selectleriDoldur(); renderFirmalar(); renderProjeler(); renderArsiv();
     updatePreview();
     toast('Tüm veri sıfırlandı.','error');
@@ -1901,7 +1927,7 @@ function fotoSil(no) {
 // ============================================================
 async function init() {
   await dbYukle();
-  activeEvrakNo = evrakNoUret(db.ayarlar.evrakNoPrefix);
+  activeEvrakNo = evrakNoUret();
   document.getElementById('f-tarih').value=new Date().toISOString().split('T')[0];
   selectleriDoldur();
   renderKalemler();
