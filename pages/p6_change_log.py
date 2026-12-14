@@ -4,8 +4,20 @@ import io
 import plotly.express as px
 import datetime
 
-# --- SAYFA YAPILANDIRMASI ---
-# st.set_page_config(layout="wide", page_title="XER Teknik Ofis Paneli", page_icon="📊")
+# --- SAYFA YAPILANDIRMASI VE GENİŞ EKRAN ZORLAMASI ---
+# Çok sayfalı (st.navigation) yapıda st.set_page_config yalnızca app.py içinde olmalıdır.
+st.markdown(
+    """
+    <style>
+        .block-container {
+            max-width: 96% !important;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 st.markdown("<h1 style='color: #2c3e50; font-weight: 800;'>📊 XER Teknik Ofis ve Kontrol Paneli</h1>", unsafe_allow_html=True)
 st.markdown("Revizyon özetleri, saha ilerlemeleri ve Emlak Konut resmi Change Log raporu tek ekranda.")
 
@@ -51,6 +63,31 @@ def map_relationships(pred_df, id_map):
         lag_str = f" Lag: {lag}g" if pd.notna(lag) and lag != 0 else ""
         mapped.append(f"{pred_code} -> {succ_code} ({rel_type}{lag_str})")
     return set(mapped)
+
+def render_table(df, as_str=False):
+    display_df = df.astype(str) if as_str else df
+    try:
+        st.dataframe(display_df, use_container_width=True, hide_index=True)
+    except Exception:
+        html = display_df.to_html(
+            index=False,
+            classes="ekgyo-tbl",
+            float_format=lambda x: f"{x:,.2f}",
+        )
+        st.markdown(
+            f"""
+            <div style="overflow-x:auto; max-height:540px; border:1px solid #d9dee8; border-radius:6px;">
+                <style>
+                    .ekgyo-tbl {{ width:100%; border-collapse:collapse; font-size:13px; }}
+                    .ekgyo-tbl th {{ position:sticky; top:0; background:#0F2044; color:#ffffff; padding:8px 10px; text-align:left; white-space:nowrap; }}
+                    .ekgyo-tbl td {{ padding:6px 10px; border-bottom:1px solid #eceff4; white-space:nowrap; }}
+                    .ekgyo-tbl tr:hover {{ background:#f5f7fa; }}
+                </style>
+                {html}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 # ==========================================
 # 2. ARAYÜZ VE DOSYA YÜKLEME
@@ -287,12 +324,11 @@ if baseline_file and update_file:
             d3.metric("Bu Dönem Yapılan Net Hakediş", f"₺ {df_cost['Bu Ayki Artış (Fark)'].sum():,.2f}" if not df_cost.empty else "₺ 0.00")
 
         with t2:
-            st.dataframe(df_prog, use_container_width=True, hide_index=True)
+            render_table(df_prog)
         with t3:
-            st.dataframe(df_cost, use_container_width=True, hide_index=True)
+            render_table(df_cost)
         with t4:
-            # Karışık tipli sütunların PyArrow hatası vermesini önlemek için string dönüşümü
-            st.dataframe(df_ekgyo_export.astype(str), use_container_width=True, hide_index=True)
+            render_table(df_ekgyo_export, as_str=True)
 
         output = io.BytesIO()
         with pd.ExcelWriter(output, engine='openpyxl') as writer:
