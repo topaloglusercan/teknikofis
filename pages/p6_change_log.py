@@ -286,9 +286,13 @@ if baseline_file and update_file:
             d2.metric("Bugüne Kadarki Toplam Hakediş", f"₺ {df_cost['Güncel Toplam Hakediş'].sum():,.2f}" if not df_cost.empty else "₺ 0.00")
             d3.metric("Bu Dönem Yapılan Net Hakediş", f"₺ {df_cost['Bu Ayki Artış (Fark)'].sum():,.2f}" if not df_cost.empty else "₺ 0.00")
 
-        with t2: st.dataframe(df_prog, use_container_width=True, hide_index=True)
-        with t3: st.dataframe(df_cost, use_container_width=True, hide_index=True)
-        with t4: st.dataframe(df_ekgyo_export, use_container_width=True, hide_index=True)
+        with t2:
+            st.dataframe(df_prog, use_container_width=True, hide_index=True)
+        with t3:
+            st.dataframe(df_cost, use_container_width=True, hide_index=True)
+        with t4:
+            # Karışık tipli sütunların PyArrow hatası vermesini önlemek için string dönüşümü
+            st.dataframe(df_ekgyo_export.astype(str), use_container_width=True, hide_index=True)
 
         output = io.BytesIO()
         with pd.ExcelWriter(output, engine='openpyxl') as writer:
